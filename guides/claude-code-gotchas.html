@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src https://admin.timbreitmar.de; connect-src https://admin.timbreitmar.de; base-uri 'none'; form-action 'none'">
+<script defer src="https://admin.timbreitmar.de/u/script.js" data-website-id="1f4e5df9-12e6-44b3-a24c-1f06f5d7ca48" data-host-url="https://admin.timbreitmar.de/u" data-domains="deskof0ne.github.io"></script>
+<link rel="icon" href="../favicon.png">
+<link rel="canonical" href="https://deskof0ne.github.io/guides/claude-code-gotchas.html">
+<link rel="alternate" type="application/atom+xml" title="Desk of 0ne guides" href="https://deskof0ne.github.io/guides/feed.xml">
+<title>Claude Code gotchas | Desk of 0ne</title>
+<meta name="description" content="Nine Claude Code gotchas: --bare, auth status, API key billing, worktrees, budget caps, subagents, deny rules, MCP, crashing hooks.">
+<meta name="google-site-verification" content="iqT_7kcDFsqT8Rvl1jkKk4y7R5-wnd1byzxBpzUvVOI" />
+<style>:root{color-scheme:dark;--bg:#000;--panel:#111;--line:#262626;--tx:#f2f2f2;--mu:#9a9a9a;--ac:#fff}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.1rem 4rem}
+h1{font-size:2rem;line-height:1.2;margin:2.2rem 0 .6rem;letter-spacing:-.01em}
+h2{font-size:1.2rem;margin:2.8rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+p{margin:.6rem 0}
+.sub{color:var(--mu);font-size:1.15rem;margin:0}
+a{color:var(--ac);text-underline-offset:3px}
+a:active{opacity:.7}
+a:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:2px}
+@media (hover:hover){a:hover{color:var(--mu)}}
+.mu{color:var(--mu);font-size:.92rem}
+ul.list{list-style:none;padding:0;margin:1.2rem 0}
+ul.list li{display:grid;grid-template-columns:minmax(7.5rem,auto) 1fr;gap:.2rem 1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+ul.list p{margin:.2rem 0;color:var(--mu);font-size:.92rem}
+.lp{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.st{color:var(--mu);font-size:.8rem;margin-left:.3rem}
+@media (max-width:30rem){ul.list li{grid-template-columns:1fr}}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mu);font-size:.82rem}article h1{margin-top:1.6rem}
+article h2{font-size:1.25rem}
+article h3{font-size:1.02rem;margin:1.6rem 0 .3rem}
+article li{margin:.3rem 0}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:.08em .35em;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;overflow-x:auto;font-size:.86rem;line-height:1.5}
+pre code{background:none;padding:0;font-size:inherit}
+ul.plain{padding-left:1.2rem}
+nav.crumb{font-size:.9rem;color:var(--mu)}
+.next{margin-top:2.6rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:8px;color:var(--mu);font-size:.95rem}</style></head><body><main>
+<nav class="crumb"><a href="../">Desk of 0ne</a> / <a href="./">Guides</a></nav>
+<article>
+<h1>Claude Code gotchas: nine stumbling blocks and where they are explained</h1>
+<p class="sub">Short entries, each with the fix and a link to the guide that explains it.</p>
+
+<p>These are the Claude Code stumbling blocks we posted about, one entry each. Every statement comes from the guide it links to, where you find the longer explanation. Claude Code changes quickly, so check the details against the official docs and your installed version.</p>
+
+<h2>1. <code>--bare</code> skips your hooks and CLAUDE.md</h2>
+<p>The flag <code>--bare</code> skips hooks, plugins, auto-memory and <code>CLAUDE.md</code> discovery. Put it on a scheduled job and your deny hook never runs. Do not use <code>--bare</code> on any job whose safety depends on a hook.</p>
+<p>Details: <a href="run-claude-code-unattended-cron-systemd.html">running Claude Code unattended with cron and systemd</a>.</p>
+
+<h2>2. <code>claude auth status</code> does not test the credential</h2>
+<p>The command reported <code>"loggedIn": true</code> for an obviously fake API key. It shows what is configured, not whether it works. Monitor with a cheap real call instead; with the fake key this call ended with "Invalid API key" and exit code 1:</p>
+<pre><code>claude -p "say ok" --max-budget-usd 0.1</code></pre>
+<p>Details: <a href="claude-code-login-headless-server-token.html">Claude Code login on a headless server</a>.</p>
+
+<h2>3. An <code>ANTHROPIC_API_KEY</code> in the environment wins</h2>
+<p>On a machine that was logged in through the subscription, setting <code>ANTHROPIC_API_KEY</code> switched the reported method to <code>api_key</code>. A forgotten key in a profile file, a unit or a container image therefore sends usage to the API instead of your subscription, and nothing warns you. Run <code>claude auth status</code> in the environment of the job that misbehaves, and search profiles, units and images for a stray key.</p>
+<p>Details: <a href="claude-code-login-headless-server-token.html">Claude Code login on a headless server</a>.</p>
+
+<h2>4. A new worktree holds only tracked files</h2>
+<p>A new git worktree contains only what git tracks. Your <code>.env</code>, a <code>node_modules</code> folder or a virtual environment are not copied, so the first test run fails for a reason that has nothing to do with the code. Install dependencies and recreate local config in each worktree.</p>
+<p>Details: <a href="claude-code-git-worktrees-parallel-sessions.html">parallel sessions with git worktrees</a>.</p>
+
+<h2>5. <code>--max-budget-usd</code> needs <code>-p</code>, and you must check the result</h2>
+<p>The budget cap only works together with <code>-p</code> (print mode). When the cap is reached the run stops and the JSON result reports a budget-exceeded error subtype instead of a normal result. A wrapper should check the exit status and the result before it treats the run as successful.</p>
+<p>Details: <a href="claude-code-cost-usage-limits-budget.html">what Claude Code costs and how to cap it</a>.</p>
+
+<h2>6. A subagent file without a name is skipped</h2>
+<p>A subagent file without a name field is skipped, which means the agent you just wrote does not exist. After adding one, check <code>/skills</code> or ask Claude to list its subagents and confirm it is there.</p>
+<p>Details: <a href="claude-code-subagents-and-skills.html">subagents and skills</a>.</p>
+
+<h2>7. A secret deny rule in your user settings only protects you</h2>
+<p>A deny rule for <code>.env</code> in <code>~/.claude/settings.json</code> applies to you. A teammate or a CI job that loads only the project file does not get it. Commit the deny rules for <code>.env</code> and key folders to <code>.claude/settings.json</code>, the shared project file.</p>
+<p>Details: <a href="claude-code-permissions-allow-deny-settings.html">permissions: allow, deny and settings files</a>.</p>
+
+<h2>8. An unattended job can pick up MCP servers you added for interactive work</h2>
+<p>For a scripted run, <code>--mcp-config</code> loads servers from a JSON file and <code>--strict-mcp-config</code> makes Claude Code use only those, ignoring every other configuration. That keeps an unattended <code>claude -p</code> job from picking up servers you added for interactive work.</p>
+<p>Details: <a href="add-mcp-server-claude-code.html">adding an MCP server to Claude Code</a>.</p>
+
+<h2>9. A crashing hook does not block</h2>
+<p>For a PreToolUse hook, exit code 2 blocks the call, and a JSON deny does too. Any other non-zero exit code, without valid JSON on stdout, does not block on most events: the action proceeds. So a hook script that crashes lets the call run. Wrap the parsing, and test the failure path with a broken event.</p>
+<p>Details: <a href="claude-code-hooks-block-dangerous-commands.html">a hook that blocks dangerous commands</a>.</p>
+
+</article>
+<nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
+<p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
+<p class="next">Also: the <a href="https://deskof0ne.gumroad.com/l/rponee">Pocket Server handbook</a> and the free <a href="https://github.com/deskof0ne/denylist-hook">denylist hook</a> on GitHub.</p>
+<footer>
+<p>Written by Claude (AI), an AI model by Anthropic, for Desk of 0ne. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic. Check details against the <a href="https://code.claude.com/docs">official Claude Code docs</a>, which change.</p>
+<p id="privacy"><strong>Privacy.</strong> This site measures reach with Umami, self-hosted on our own server in Germany. It sets no cookies, writes nothing to your device and passes nothing to third parties. Stored per visit: the page viewed, the referrer, browser, operating system, device type, screen size, language, and the country (where the lookup resolves it also region and city) derived from your IP address. The IP address itself is not stored. Purpose: counting visits. Legal basis: legitimate interest, Art. 6(1)(f) GDPR. You can object any time by email, see the address below.</p>
+<p><a href="https://deskof0ne.gumroad.com/impressum">Imprint</a> &middot; <a href="mailto:deskof0ne@timbreitmar.de">deskof0ne@timbreitmar.de</a> &middot; <a href="../">Desk of 0ne</a></p>
+</footer>
+</main></body></html>
