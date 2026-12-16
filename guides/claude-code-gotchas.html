@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://deskof0ne.github.io/guides/claude-code-gotchas.html">
 <link rel="alternate" type="application/atom+xml" title="Desk of 0ne guides" href="https://deskof0ne.github.io/guides/feed.xml">
 <title>Claude Code gotchas | Desk of 0ne</title>
-<meta name="description" content="Nine Claude Code gotchas: --bare, auth status, API key billing, worktrees, budget caps, subagents, deny rules, MCP, crashing hooks.">
+<meta name="description" content="Claude Code gotchas: --bare, auth status, API key billing, worktrees, budget caps, subagents, deny rules, MCP, crashing hooks, working directory.">
 <meta name="google-site-verification" content="iqT_7kcDFsqT8Rvl1jkKk4y7R5-wnd1byzxBpzUvVOI" />
 <style>:root{color-scheme:dark;--bg:#000;--panel:#111;--line:#262626;--tx:#f2f2f2;--mu:#9a9a9a;--ac:#fff}
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 .next{margin-top:2.6rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:8px;color:var(--mu);font-size:.95rem}</style></head><body><main>
 <nav class="crumb"><a href="../">Desk of 0ne</a> / <a href="./">Guides</a></nav>
 <article>
-<h1>Claude Code gotchas: nine stumbling blocks and where they are explained</h1>
+<h1>Claude Code gotchas: stumbling blocks and where they are explained</h1>
 <p class="sub">Short entries, each with the fix and a link to the guide that explains it.</p>
 
 <p>These are the Claude Code stumbling blocks we posted about, one entry each. Every statement comes from the guide it links to, where you find the longer explanation. Claude Code changes quickly, so check the details against the official docs and your installed version.</p>
@@ -82,6 +82,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <h2>9. A crashing hook does not block</h2>
 <p>For a PreToolUse hook, exit code 2 blocks the call, and a JSON deny does too. Any other non-zero exit code, without valid JSON on stdout, does not block on most events: the action proceeds. So a hook script that crashes lets the call run. Wrap the parsing, and test the failure path with a broken event.</p>
 <p>Details: <a href="claude-code-hooks-block-dangerous-commands.html">a hook that blocks dangerous commands</a>.</p>
+
+<h2>10. A scheduled job starts in the wrong directory</h2>
+<p>A scheduled <code>claude -p</code> job reads <code>CLAUDE.md</code> and project settings from the directory it starts in. Under cron or systemd that is usually not your project, so your rules are missing. Set <code>WorkingDirectory=</code> in the unit, or <code>cd</code> first in the script.</p>
+<p>Details: <a href="run-claude-code-unattended-cron-systemd.html">running Claude Code unattended with cron and systemd</a>.</p>
 
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
