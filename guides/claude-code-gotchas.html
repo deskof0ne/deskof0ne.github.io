@@ -87,6 +87,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>A scheduled <code>claude -p</code> job reads <code>CLAUDE.md</code> and project settings from the directory it starts in. Under cron or systemd that is usually not your project, so your rules are missing. Set <code>WorkingDirectory=</code> in the unit, or <code>cd</code> first in the script.</p>
 <p>Details: <a href="run-claude-code-unattended-cron-systemd.html">running Claude Code unattended with cron and systemd</a>.</p>
 
+<h2>11. A background session keeps running the old build</h2>
+<p>A background session keeps running the Claude Code build it started with. After an update, <code>claude respawn --all</code> restarts every session so they pick up the current binary. Check that nothing important is mid-task before you run it.</p>
+<p>Details: <a href="claude-code-background-sessions-bg.html">running Claude Code in the background with claude --bg</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
