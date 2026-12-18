@@ -91,6 +91,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>A background session keeps running the Claude Code build it started with. After an update, <code>claude respawn --all</code> restarts every session so they pick up the current binary. Check that nothing important is mid-task before you run it.</p>
 <p>Details: <a href="claude-code-background-sessions-bg.html">running Claude Code in the background with claude --bg</a>.</p>
 
+<h2>12. An allow rule for a whole interpreter allows everything</h2>
+<p>An allow rule like <code>Bash(python *)</code> or <code>Bash(bash *)</code> allows anything a script can do, deleting files included. Allow the narrow commands you actually need, such as <code>Bash(npm run test *)</code>, and review the allow list now and then.</p>
+<p>Details: <a href="claude-code-permissions-allow-deny-settings.html">permissions: allow, deny and settings files</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
