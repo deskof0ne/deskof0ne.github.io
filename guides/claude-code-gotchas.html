@@ -99,6 +99,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p><code>claude mcp add</code> defaults to <code>local</code> scope, so the server exists only in the directory where you added it. If a server is missing in a new project, that is the usual reason. To have it everywhere, add it with <code>--scope user</code>.</p>
 <p>Details: <a href="add-mcp-server-claude-code.html">adding an MCP server to Claude Code</a>.</p>
 
+<h2>14. Git refuses one branch in two worktrees</h2>
+<p>Git refuses to check out one branch in two worktrees. Trying <code>git worktree add ../x master</code> while <code>master</code> is checked out fails with "'master' is already used by worktree". That is the guard, not a bug: it stops two sessions from committing to the same branch. Give each session its own branch.</p>
+<p>Details: <a href="claude-code-git-worktrees-parallel-sessions.html">Claude Code with git worktrees for parallel sessions</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
