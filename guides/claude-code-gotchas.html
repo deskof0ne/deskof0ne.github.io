@@ -107,6 +107,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>A worktree isolates files, not ports or databases. Two sessions that both start a dev server on port 3000, or both write to one local database, still collide. Give each worktree its own port and its own database name.</p>
 <p>Details: <a href="claude-code-git-worktrees-parallel-sessions.html">Claude Code with git worktrees for parallel sessions</a>.</p>
 
+<h2>16. A server from .mcp.json waits for your approval</h2>
+<p>A server from a project <code>.mcp.json</code> stays pending until you open <code>claude</code> in that directory and approve it. That is deliberate: a repository you just cloned cannot run programs without your yes. <code>claude mcp reset-project-choices</code> clears earlier approve or reject choices.</p>
+<p>Details: <a href="add-mcp-server-claude-code.html">adding an MCP server to Claude Code</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
