@@ -115,6 +115,11 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>A relative <code>@import</code> in <code>CLAUDE.md</code> resolves from the file that contains it, not from the directory you started in. If an import is not found, check the path from the importing file.</p>
 <p>Details: <a href="claude-md-best-practices-imports.html">CLAUDE.md best practices and imports</a>.</p>
 
+<h2>18. <code>claude mcp add</code> needs <code>--</code> before a local command</h2>
+<p>A local server's own flags are swallowed unless <code>--</code> sits between the server name and its command. Everything after the <code>--</code> goes to the server, everything before it to <code>claude</code>:</p>
+<pre><code>claude mcp add my-server -- my-command --some-flag arg1</code></pre>
+<p>Details: <a href="add-mcp-server-claude-code.html">add an MCP server to Claude Code</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
