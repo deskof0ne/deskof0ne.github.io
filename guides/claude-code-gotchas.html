@@ -128,6 +128,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>In a <code>.claude/rules</code> file, <code>paths</code> is the only frontmatter field Claude Code reads. Other fields are ignored without an error, so a typo or a made-up field fails silently. Do not count on a field that is not <code>paths</code>.</p>
 <p>Details: <a href="claude-md-best-practices-imports.html">CLAUDE.md best practices and imports</a>.</p>
 
+<h2>21. No <code>bypassPermissions</code> in a shared agent file</h2>
+<p>An agent file in a repository others can clone is instructions plus rights. Do not put <code>bypassPermissions</code> in it. Read an agent or skill file before you trust it, like any script.</p>
+<p>Details: <a href="claude-code-subagents-and-skills.html">subagents and skills</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
