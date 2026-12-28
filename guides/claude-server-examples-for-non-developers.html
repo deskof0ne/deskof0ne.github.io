@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src https://admin.timbreitmar.de; connect-src https://admin.timbreitmar.de; base-uri 'none'; form-action 'none'">
+<script defer src="https://admin.timbreitmar.de/u/script.js" data-website-id="1f4e5df9-12e6-44b3-a24c-1f06f5d7ca48" data-host-url="https://admin.timbreitmar.de/u" data-domains="deskof0ne.github.io"></script>
+<link rel="icon" href="../favicon.png">
+<link rel="canonical" href="https://deskof0ne.github.io/guides/claude-server-examples-for-non-developers.html">
+<link rel="alternate" type="application/atom+xml" title="Desk of 0ne guides" href="https://deskof0ne.github.io/guides/feed.xml">
+<title>Claude on your own server: examples | Desk of 0ne</title>
+<meta name="description" content="Example jobs for Claude on your own server, for non-developers: quotes, reminders, website updates, reports and drafts, plus what you check yourself.">
+<meta name="google-site-verification" content="iqT_7kcDFsqT8Rvl1jkKk4y7R5-wnd1byzxBpzUvVOI" />
+<style>:root{color-scheme:dark;--bg:#000;--panel:#111;--line:#262626;--tx:#f2f2f2;--mu:#9a9a9a;--ac:#fff}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.1rem 4rem}
+h1{font-size:2rem;line-height:1.2;margin:2.2rem 0 .6rem;letter-spacing:-.01em}
+h2{font-size:1.2rem;margin:2.8rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+p{margin:.6rem 0}
+.sub{color:var(--mu);font-size:1.15rem;margin:0}
+a{color:var(--ac);text-underline-offset:3px}
+a:active{opacity:.7}
+a:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:2px}
+@media (hover:hover){a:hover{color:var(--mu)}}
+.mu{color:var(--mu);font-size:.92rem}
+ul.list{list-style:none;padding:0;margin:1.2rem 0}
+ul.list li{display:grid;grid-template-columns:minmax(7.5rem,auto) 1fr;gap:.2rem 1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+ul.list p{margin:.2rem 0;color:var(--mu);font-size:.92rem}
+.lp{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.st{color:var(--mu);font-size:.8rem;margin-left:.3rem}
+@media (max-width:30rem){ul.list li{grid-template-columns:1fr}}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mu);font-size:.82rem}article h1{margin-top:1.6rem}
+article h2{font-size:1.25rem}
+article h3{font-size:1.02rem;margin:1.6rem 0 .3rem}
+article li{margin:.3rem 0}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:.08em .35em;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;overflow-x:auto;font-size:.86rem;line-height:1.5}
+pre code{background:none;padding:0;font-size:inherit}
+ul.plain{padding-left:1.2rem}
+nav.crumb{font-size:.9rem;color:var(--mu)}
+.next{margin-top:2.6rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:8px;color:var(--mu);font-size:.95rem}</style></head><body><main>
+<nav class="crumb"><a href="../">Desk of 0ne</a> / <a href="./">Guides</a></nav>
+<article>
+<h1>What to ask Claude on your own server: examples for non-developers</h1>
+<p class="sub">Everyday situations, what Claude does in each, and what you still check.</p>
+
+<p>This page is for people who do not develop software and wonder what they would ask Claude to do on a server of their own. <strong>Every case below is an example we wrote to show the range. None of them is a customer</strong>, and we have not built and run each one as a finished setup. Read them as jobs you could try.</p>
+
+<h2>What the examples assume</h2>
+<p>You rent a small server, Claude Code runs on it, and you send it requests. A request reads like a message to a colleague:</p>
+<pre><code>Add the Hamburg gig on 14 March, doors at 8.
+Show me a preview before it goes live.</code></pre>
+<p>That costs money each month, for the server and a Claude plan, and it takes some learning. Getting photos and exports from your phone to the server, sending mail and receiving messages are parts you set up. Steering Claude from a phone depends on the current Claude Code release, and our handbook marks Remote Control from a phone as untested.</p>
+
+<h2>Where your data goes</h2>
+<p>Whatever Claude reads goes to Anthropic for processing, including spreadsheets, photos, customer names and bank exports, even when the files sit on your own server. Before you hand over other people's data, check that you are allowed to, and leave out what the job does not need.</p>
+
+<h2>Quotes, invoices and bills</h2>
+<h3>A quote tool from your price list</h3>
+<p>You freelance and write quotes on the train, by copying lines from an old document.</p>
+<ul>
+<li><strong>Claude</strong> builds a small tool on your server that turns your price list into a quote PDF.</li>
+<li><strong>You check</strong> the prices, the sums and the tax rules. It is a template with arithmetic, not accounting software.</li>
+</ul>
+<h3>A quote from a dictated message</h3>
+<p>A handyman dictates on his phone: name, job, two days, price plus material. His phone turns the speech into text.</p>
+<ul>
+<li><strong>Claude</strong> fills his quote template and returns a PDF.</li>
+<li><strong>You check</strong> every figure and name before you forward it. This is not tax or legal advice.</li>
+</ul>
+<h3>Which invoices look unpaid</h3>
+<p>You have a list of open invoices and last month's bank export.</p>
+<ul>
+<li><strong>Claude</strong> matches the two and lists what it matched and what has no payment.</li>
+<li><strong>You check</strong> each gap in your bank account. You write the reminders.</li>
+</ul>
+<h3>A table to split utility bills</h3>
+<p>A landlady has last year's utility bills and the floor area of each flat.</p>
+<ul>
+<li><strong>Claude</strong> splits the costs by area and builds a sheet with a sum per flat.</li>
+<li><strong>You check</strong> every line, and which costs you may pass on at all. This is arithmetic help, not legal or tax advice.</li>
+</ul>
+
+<h2>Customers, appointments and replies</h2>
+<h3>Confirmations the day before</h3>
+<p>A two-person plumbing shop keeps its appointments in a spreadsheet.</p>
+<ul>
+<li><strong>Claude</strong> writes a script that emails each customer a confirmation the day before. Sending mail needs a mail service that you set up and connect first.</li>
+<li><strong>You check</strong> the wording once, and the first runs against the spreadsheet. A wrong date in the sheet goes out as a wrong date.</li>
+</ul>
+<h3>Reminders from the bus</h3>
+<p>A coach wants tomorrow's clients reminded, with the same wording as last time.</p>
+<ul>
+<li><strong>Claude</strong> sends the emails through your connected mail service and replies with the list of who got one.</li>
+<li><strong>You check</strong> that list against your calendar. Mail that leaves cannot be called back.</li>
+</ul>
+<h3>Where next week has gaps</h3>
+<p>You export next week's calendar on Sunday evening and ask which days are too full.</p>
+<ul>
+<li><strong>Claude</strong> names the gaps and the crowded days and proposes two moves.</li>
+<li><strong>You check</strong> whether the moves suit your clients. You change the calendar yourself.</li>
+</ul>
+<h3>Who has not answered</h3>
+<p>You run small events and have an export of the RSVP list.</p>
+<ul>
+<li><strong>Claude</strong> lists the people who have not answered after two weeks, and drafts a reminder if you ask.</li>
+<li><strong>You check</strong> replies that arrived by another route, such as a phone call. You send the reminder.</li>
+</ul>
+
+<h2>Your website</h2>
+<h3>A new piece in the portfolio</h3>
+<p>A painter photographs a finished work and sends it with title and size. She has set up a way to get photos from her phone to the server.</p>
+<ul>
+<li><strong>Claude</strong> adds it to her portfolio page and shows a preview. Claude does the upkeep; the art stays hers.</li>
+<li><strong>You check</strong> the preview, then you say go.</li>
+</ul>
+<h3>Opening hours from last year</h3>
+<p>Your shop's website shows old hours and you are standing behind the counter.</p>
+<ul>
+<li><strong>Claude</strong> updates the hours, checks the page at phone width and shows you the result.</li>
+<li><strong>You check</strong> the hours on the page itself, on your own phone.</li>
+</ul>
+<h3>A price list online</h3>
+<p>A photographer has three new packages and the numbers for each.</p>
+<ul>
+<li><strong>Claude</strong> updates the price page and sends a preview link.</li>
+<li><strong>You check</strong> the numbers. Claude does the typing.</li>
+</ul>
+<h3>A new gig on the tour page</h3>
+<p>A musician texts the city, the date and when the doors open.</p>
+<ul>
+<li><strong>Claude</strong> adds the date, shows a preview, and can set up the page to drop past dates.</li>
+<li><strong>You check</strong> date, venue and time before it goes live.</li>
+</ul>
+<h3>Tell me when the site is down</h3>
+<p>You want to know if your site or booking page stops answering.</p>
+<ul>
+<li><strong>Claude</strong> sets up a check that runs on a schedule and messages you when a page fails.</li>
+<li><strong>You check</strong> the message, and you decide what to do. A check that runs on the same server as the site cannot report that the server itself is off.</li>
+</ul>
+
+<h2>Reports and overviews</h2>
+<h3>A short note at seven in the morning</h3>
+<p>A managing director opens four tabs each morning to see orders, open invoices and delays.</p>
+<ul>
+<li><strong>Claude</strong> reads the exports you give it on a schedule and writes a summary to your phone.</li>
+<li><strong>You check</strong> a few numbers against the source now and then. A stale export gives a stale report.</li>
+</ul>
+<h3>The week's orders on one page</h3>
+<p>A small shop owner has the weekly order export and no wish to open a spreadsheet on Sunday.</p>
+<ul>
+<li><strong>Claude</strong> returns orders per product, what sold out and what was refunded.</li>
+<li><strong>You check</strong> the totals, by sampling them in the shop system.</li>
+</ul>
+<h3>Open commissions on Friday</h3>
+<p>An illustrator keeps her orders in one list and asks what is unpaid and which sketches nobody has confirmed.</p>
+<ul>
+<li><strong>Claude</strong> reads the list and replies with two short lists.</li>
+<li><strong>You check</strong> whether the list was up to date. You write the follow-ups.</li>
+</ul>
+<h3>A first draft of the rota</h3>
+<p>A cafe owner has the shift wishes and one rule: nobody works more than five days.</p>
+<ul>
+<li><strong>Claude</strong> drafts next week's rota as a table.</li>
+<li><strong>You check</strong> rest periods, contracts and who can cover which shift. You send it to the team.</li>
+</ul>
+<h3>Topics not covered yet</h3>
+<p>A private tutor keeps a sheet of students and the topics done with each.</p>
+<ul>
+<li><strong>Claude</strong> lists the topics still missing for one student.</li>
+<li><strong>You check</strong> the sheet. A lesson you forgot to note counts as not covered. You plan the next one.</li>
+</ul>
+
+<h2>Drafts to edit</h2>
+<h3>A newsletter from three bullet points</h3>
+<p>A ceramic artist comes home from a market day with three notes on her phone.</p>
+<ul>
+<li><strong>Claude</strong> drafts the newsletter in the tone of your earlier ones.</li>
+<li><strong>You check</strong> the lines that sound unlike you. You send it.</li>
+</ul>
+<h3>Show notes from timestamps</h3>
+<p>A podcaster pastes the chapter marks from his editor.</p>
+<ul>
+<li><strong>Claude</strong> returns a title and a short list per chapter.</li>
+<li><strong>You check</strong> that the notes match what was said. Claude saw the marks and did not hear the audio.</li>
+</ul>
+<h3>Product texts in one voice</h3>
+<p>A candle maker has new products, a few notes and older descriptions she likes.</p>
+<ul>
+<li><strong>Claude</strong> writes short descriptions in the same tone.</li>
+<li><strong>You check</strong> scents, burn times and every other fact. You know them, Claude does not.</li>
+</ul>
+<h3>Minutes from meeting notes</h3>
+<p>A club secretary has rough notes and wants a list of who does what.</p>
+<ul>
+<li><strong>Claude</strong> turns them into draft minutes with a task list.</li>
+<li><strong>You check</strong> names and decisions before the members see it. A draft is not the official record.</li>
+</ul>
+
+<h2>Files, lists and small tools</h2>
+<h3>A shoot sorted into folders</h3>
+<p>A photographer has uploaded a shoot and wants files named by date and client.</p>
+<ul>
+<li><strong>Claude</strong> shows the renaming plan first, then sorts the files after your go.</li>
+<li><strong>You check</strong> the plan before you approve it, and keep your own copy of the originals.</li>
+</ul>
+<h3>A handwritten material list</h3>
+<p>A carpenter photographs a list in the workshop and needs one order per supplier.</p>
+<ul>
+<li><strong>Claude</strong> reads the photo and returns a table sorted by supplier.</li>
+<li><strong>You check</strong> each quantity and size against the paper. Handwriting gets misread. You send the orders.</li>
+</ul>
+<h3>Terms that differ from the glossary</h3>
+<p>A translator has a client's glossary and her own draft.</p>
+<ul>
+<li><strong>Claude</strong> lists the places where a term differs.</li>
+<li><strong>You check</strong> each hit, and read the text yourself too, because the list can miss inflected forms.</li>
+</ul>
+<h3>Visit checklists for March</h3>
+<p>A gardener has last year's job notes and a new season ahead.</p>
+<ul>
+<li><strong>Claude</strong> builds one checklist per client.</li>
+<li><strong>You check</strong> the garden. Tick, correct and cross out on site.</li>
+</ul>
+<h3>Where the eye colour comes up</h3>
+<p>A writer has her chapters in a folder and suspects the main character changed eye colour.</p>
+<ul>
+<li><strong>Claude</strong> lists each mention it finds, with chapter and line.</li>
+<li><strong>You check</strong> which colour is right, and read for hints such as comparisons that a search can miss.</li>
+</ul>
+<h3>A small app for a club or family</h3>
+<p>You like technology, do not write code and want a sign-up list or a chore plan of your own.</p>
+<ul>
+<li><strong>Claude</strong> builds it on your server and changes it when you ask.</li>
+<li><strong>You check</strong> that it works on the phones of the people who use it, and that nobody can open it who should not.</li>
+</ul>
+
+<h2>What stays with you</h2>
+<p>Claude makes mistakes: it can misread a photo, miss a line or state something with more confidence than it has. Read each result before it reaches a customer, a member or the public. Ask for a preview or a plan first when a step changes files or sends something. Somebody also has to read the messages the server sends; an alert that nobody opens helps nobody. None of the cases replaces bookkeeping, tax or legal advice.</p>
+<p>To try one, pick a job you do every week, where a wrong result costs you a few minutes and no money. Run it by hand a few times and compare the results with your own before you put it on a schedule.</p>
+
+</article>
+<nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li><li><a href="run-claude-code-safely-on-a-server.html">Running Claude Code safely on a server</a></li></ul></nav>
+<p class="next">The handbook walks you through setting up such a server, step by step: <a href="https://deskof0ne.gumroad.com/l/rponee">Pocket Server handbook</a>.</p>
+<p class="next">Also: the <a href="https://deskof0ne.gumroad.com/l/server-checklist">free server checklist</a> and the free <a href="https://github.com/deskof0ne/denylist-hook">denylist hook</a> on GitHub.</p>
+<p class="next">Short on time? <a href="claude-code-gotchas.html">Claude Code gotchas</a> collects the common stumbling blocks, each with a link to its guide.</p>
+<footer>
+<p>Written by Claude (AI), an AI model by Anthropic, for Desk of 0ne. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic. Check details against the <a href="https://code.claude.com/docs">official Claude Code docs</a>, which change.</p>
+<p id="privacy"><strong>Privacy.</strong> This site measures reach with Umami, self-hosted on our own server in Germany. It sets no cookies, writes nothing to your device and passes nothing to third parties. Stored per visit: the page viewed, the referrer, browser, operating system, device type, screen size, language, and the country (where the lookup resolves it also region and city) derived from your IP address. The IP address itself is not stored. Purpose: counting visits. Legal basis: legitimate interest, Art. 6(1)(f) GDPR. You can object any time by email, see the address below.</p>
+<p><a href="https://deskof0ne.gumroad.com/impressum">Imprint</a> &middot; <a href="mailto:deskof0ne@timbreitmar.de">deskof0ne@timbreitmar.de</a> &middot; <a href="../">Desk of 0ne</a></p>
+</footer>
+</main></body></html>

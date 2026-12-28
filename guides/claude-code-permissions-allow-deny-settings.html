@@ -94,7 +94,7 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>To test a setup on its own, start Claude Code with <code>--setting-sources</code> and a comma-separated list from <code>user</code>, <code>project</code> and <code>local</code>. That loads only those sources, so you can see what the project file does without your user defaults.</p>
 
 <h2>Rules on the command line</h2>
-<p>For a one-off or scheduled run you do not need a file. <code>--allowedTools</code> and <code>--disallowedTools</code> take a list of the same rules, for example <code>--allowedTools "Bash(git *) Edit"</code> and <code>--disallowedTools "Bash(rm -rf *)"</code>. This suits <code>claude -p</code> in a cron job, where nobody is there to answer a prompt.</p>
+<p>For a one-off or scheduled run you do not need a file. <code>--allowedTools</code> and <code>--disallowedTools</code> take a list of the same rules, for example <code>--allowedTools "Bash(git *) Edit"</code> and <code>--disallowedTools "Bash(rm -rf *)"</code>. This suits <code>claude -p</code> in a cron job, where nobody is there to answer a prompt. An allow rule only skips the question, it does not remove other tools. To limit which built-in tools a run has, use <code>--tools</code>, for example <code>--tools "Read,Grep"</code>.</p>
 
 <h2>Permission modes</h2>
 <p>A mode sets the default behaviour for everything your rules do not cover. In Claude Code 2.1.328, <code>claude --help</code> lists these values for <code>--permission-mode</code>: <code>manual</code>, <code>acceptEdits</code>, <code>plan</code>, <code>auto</code>, <code>dontAsk</code> and <code>bypassPermissions</code>. In short, <code>plan</code> lets Claude read and propose but not change anything, and <code>acceptEdits</code> stops asking about file edits. <code>bypassPermissions</code> switches the prompts off. Use it only in a throwaway container with no secrets and no network you care about, never on a machine that holds real data. Even there, add deny rules and a hook first.</p>
@@ -118,7 +118,7 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <li>Remember the order: deny, then ask, then allow.</li>
 <li>Use <code>settings.local.json</code> for personal rules and keep it out of git.</li>
 <li>Back the fence with a <code>PreToolUse</code> hook for commands that must never run.</li>
-<li>For unattended runs, pass <code>--disallowedTools</code> and <code>--max-budget-usd</code> explicitly.</li>
+<li>For unattended runs, pass <code>--tools</code>, <code>--disallowedTools</code> and <code>--max-budget-usd</code> explicitly.</li>
 </ul>
 
 </article>

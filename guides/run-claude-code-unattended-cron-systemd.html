@@ -55,11 +55,18 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>An unattended run has no human to stop it, so put the limits on the command line. These flags exist in the current CLI (check <code>claude --help</code> on your version, flags change):</p>
 <ul>
 <li><code>--max-budget-usd 2</code>: a dollar cap for the run (works with <code>--print</code>). A loop or an over-eager task ends at the cap instead of at the end of the month.</li>
-<li><code>--allowedTools</code> and <code>--disallowedTools</code>: name exactly the tools the job needs. A summary job needs <code>Read</code>, not <code>Bash</code>.</li>
-<li><code>--permission-mode</code>: pick the narrowest mode that lets the job finish (<code>plan</code>, <code>acceptEdits</code> and <code>dontAsk</code> are among the choices). Keep the mode that skips all checks for isolated containers only.</li>
+<li><code>--tools</code>: which built-in tools the run has at all. A summary job needs <code>Read</code>, not <code>Bash</code>. MCP tools are not covered by it; <code>--strict-mcp-config</code> without <code>--mcp-config</code> leaves your configured MCP servers out.</li>
+<li><code>--allowedTools</code>: tools and commands that run without asking. It does not take any tool away. <code>--disallowedTools</code> lists what is refused.</li>
+<li><code>--permission-mode</code>: pick the narrowest mode that lets the job finish (<code>plan</code>, <code>acceptEdits</code> and <code>dontAsk</code> are among the choices). With <code>dontAsk</code>, a call that would need a prompt is denied instead; allow rules in your settings files still count. Keep the mode that skips all checks for isolated containers only.</li>
 <li><code>--model</code>: choose a cheaper model for routine summaries.</li>
 </ul>
-<pre><code>claude -p "Review yesterday's commits for leaked secrets"   --output-format json   --max-budget-usd 2   --allowedTools "Read" "Grep" "Bash(git log:*)"   --permission-mode dontAsk</code></pre>
+<pre><code>claude -p "Review yesterday's commits for leaked secrets" \
+  --output-format json \
+  --max-budget-usd 2 \
+  --tools "Read" "Grep" "Bash" \
+  --allowedTools "Read" "Grep" "Bash(git log:*)" \
+  --strict-mcp-config \
+  --permission-mode dontAsk</code></pre>
 <p>Test the same command by hand, as the user that will run it, before you schedule it.</p>
 
 <h2>A systemd timer instead of cron</h2>
@@ -93,13 +100,13 @@ WantedBy=timers.target
 <li><strong>Command not found.</strong> cron and systemd start with a minimal <code>PATH</code>. Use the absolute path of <code>claude</code> (see <code>command -v claude</code>), or set <code>PATH</code> in the unit.</li>
 <li><strong>A hook you rely on is skipped.</strong> The <code>--bare</code> flag skips hooks, plugins, auto-memory and <code>CLAUDE.md</code> discovery. Do not use it on a job whose safety depends on your deny hook.</li>
 <li><strong>Silent failure.</strong> A job that fails at 03:30 and tells nobody is the worst outcome. Make failure loud: non-zero exit plus an alert that reaches you.</li>
-<li><strong>Untrusted input.</strong> If the prompt includes text from outside (mail, tickets, web pages), treat it as data: give the run read-only tools and no secrets. A narrow tool list is what limits the damage of a hostile sentence in that text.</li>
+<li><strong>Untrusted input.</strong> If the prompt includes text from outside (mail, tickets, web pages), treat it as data: give the run only the reading tools it needs (<code>--tools</code>) and no secrets. A short tool list is what limits the damage of a hostile sentence in that text.</li>
 </ul>
 
 <h2>A short checklist</h2>
 <ul>
 <li>Dedicated non-root user; credentials in a root-owned mode-600 file.</li>
-<li>Dollar cap, timeout and an explicit tool list on every scheduled call.</li>
+<li>Dollar cap, timeout and an explicit <code>--tools</code> list on every scheduled call.</li>
 <li>Absolute paths, a set working directory, run once by hand first.</li>
 <li>Non-zero exit on failure and an alert that reaches a human.</li>
 <li>Deny hook and permission rules in place, and no <code>--bare</code> where they matter.</li>

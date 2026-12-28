@@ -75,7 +75,7 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <pre><code>claude -p "run the nightly checks and report" \
   --max-budget-usd 2.00 \
   --output-format json</code></pre>
-<p>When the cap is reached the run stops and the JSON result reports a budget-exceeded error subtype instead of a normal result, so a wrapper should check the exit status and the result before treating the run as successful. Combine the cap with a narrow <code>--allowedTools</code> list; the cron and systemd guide shows the full setup.</p>
+<p>When the cap is reached the run stops and the JSON result reports a budget-exceeded error subtype instead of a normal result, so a wrapper should check the exit status and the result before treating the run as successful. Combine the cap with a short <code>--tools</code> list; the cron and systemd guide shows the full setup.</p>
 
 <h2>A short checklist</h2>
 <ul>
