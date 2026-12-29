@@ -100,6 +100,7 @@ WantedBy=timers.target
 <li><strong>Command not found.</strong> cron and systemd start with a minimal <code>PATH</code>. Use the absolute path of <code>claude</code> (see <code>command -v claude</code>), or set <code>PATH</code> in the unit.</li>
 <li><strong>A hook you rely on is skipped.</strong> The <code>--bare</code> flag skips hooks, plugins, auto-memory and <code>CLAUDE.md</code> discovery. Do not use it on a job whose safety depends on your deny hook.</li>
 <li><strong>Silent failure.</strong> A job that fails at 03:30 and tells nobody is the worst outcome. Make failure loud: non-zero exit plus an alert that reaches you.</li>
+<li><strong>A job that never starts.</strong> <code>OnFailure=</code> fires only when the unit fails. A timer that was never enabled, or a machine that is off, raises nothing. Write a timestamp after each successful run and let a separate check, ideally on another machine, warn you when it gets too old.</li>
 <li><strong>Untrusted input.</strong> If the prompt includes text from outside (mail, tickets, web pages), treat it as data: give the run only the reading tools it needs (<code>--tools</code>) and no secrets. A short tool list is what limits the damage of a hostile sentence in that text.</li>
 </ul>
 
