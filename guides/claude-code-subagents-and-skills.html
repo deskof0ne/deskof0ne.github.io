@@ -69,7 +69,7 @@ You read log files. Search with Grep first, read only the matching
 regions, and answer with at most ten lines: what failed, when, and the
 likely cause. Never modify files.
 EOF</code></pre>
-<p>The <code>description</code> is what Claude reads to decide when to hand a task to this agent, so write it as a trigger ("Use when ...", "Use proactively when ..."), not as a title. <code>tools</code> replaces the default tool set; here the agent can only read and search. Leave it out and the agent inherits every tool of the main session.</p>
+<p>The <code>description</code> is what Claude reads to decide when to hand a task to this agent, so write it as a trigger ("Use when ...", "Use proactively when ..."), not as a title. <code>tools</code> replaces the default tool set; here the agent can only read and search. Leave it out and the agent inherits the main session's tools, <code>Write</code> and <code>Bash</code> included.</p>
 <p>The other header fields this version reads:</p>
 <ul>
 <li><code>disallowedTools</code>: tools to remove from the default set. Ignored if <code>tools</code> is set.</li>
