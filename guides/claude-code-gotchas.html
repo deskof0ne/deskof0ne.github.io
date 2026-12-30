@@ -140,6 +140,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>A deny rule stops the plain form of a command. The same thing can be written another way or hidden in a script. A hook that parses the command stops far more. Use deny rules for the obvious, a hook for the rest.</p>
 <p>Details: <a href="claude-code-permissions-allow-deny-settings.html">permissions: allow, ask, deny</a>.</p>
 
+<h2>24. A broken <code>settings.json</code> takes its deny rules with it under <code>-p</code></h2>
+<p>With <code>claude -p</code>, one syntax error in <code>settings.json</code> and its deny rules are gone: no message, exit code 0. In our test with Claude Code 2.1.358, a wrong value type on another setting did the same. At least check the syntax: <code>python3 -m json.tool .claude/settings.json</code>. It does not catch wrong values.</p>
+<p>Details: <a href="claude-code-permissions-allow-deny-settings.html">permissions: allow, ask, deny</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-server-examples-for-non-developers.html">What to ask Claude on your own server: examples for non-developers</a></li><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
