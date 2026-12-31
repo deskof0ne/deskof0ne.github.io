@@ -49,6 +49,7 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <h2>The non-interactive call</h2>
 <p><code>claude -p "your prompt"</code> (long form <code>--print</code>) runs one prompt, prints the answer and exits. There is no prompt to approve at the keyboard, so every permission question has to be answered in advance by your settings and flags. With <code>--output-format json</code> you get structured output with the result, a session ID and metadata, which a script can parse:</p>
 <pre><code>claude -p "Summarise the failed units in the log below" --output-format json &lt; /tmp/failed.txt</code></pre>
+<p>Nor is there a trust question for the folder: with <code>-p</code>, or whenever the output is piped or redirected, Claude Code skips the workspace trust dialog. In our test with Claude Code 2.1.358, a <code>SessionStart</code> hook from the project's <code>.claude/settings.json</code> ran without anyone having confirmed the folder. Only run it in directories you trust.</p>
 <p>Keep the session ID if a later run should continue the same conversation: extract it with <code>jq -r '.session_id'</code> and pass it to <code>--resume</code>.</p>
 
 <h2>Bound the run before you schedule it</h2>
