@@ -148,6 +148,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p>A subagent file without a <code>tools</code> field inherits the main session's tools, <code>Write</code> and <code>Bash</code> included. A log reader needs only <code>Read</code>, <code>Grep</code>, <code>Glob</code>. Write that down.</p>
 <p>Details: <a href="claude-code-subagents-and-skills.html">subagents and skills</a>.</p>
 
+<h2>26. <code>claude -p</code> skips the workspace trust dialog</h2>
+<p><code>claude -p</code> skips the workspace trust dialog, and so does a run whose output is piped or redirected. Nobody asks whether you trust the folder. Only run it in directories you do trust.</p>
+<p>Details: <a href="run-claude-code-unattended-cron-systemd.html">unattended runs with cron or systemd</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-server-examples-for-non-developers.html">What to ask Claude on your own server: examples for non-developers</a></li><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>
