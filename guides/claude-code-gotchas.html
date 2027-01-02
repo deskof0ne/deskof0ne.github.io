@@ -152,6 +152,10 @@ nav.crumb{font-size:.9rem;color:var(--mu)}
 <p><code>claude -p</code> skips the workspace trust dialog, and so does a run whose output is piped or redirected. Nobody asks whether you trust the folder. Only run it in directories you do trust.</p>
 <p>Details: <a href="run-claude-code-unattended-cron-systemd.html">unattended runs with cron or systemd</a>.</p>
 
+<h2>27. <code>@imports</code> tidy up <code>CLAUDE.md</code> but do not shrink it</h2>
+<p>Every imported file still loads at launch. Splitting a long <code>CLAUDE.md</code> organises it and saves no context. Count the total, not just the top file.</p>
+<p>Details: <a href="claude-md-best-practices-imports.html">CLAUDE.md best practices and imports</a>.</p>
+
 </article>
 <nav class="related"><h2>More free guides</h2><ul class="plain"><li><a href="claude-server-examples-for-non-developers.html">What to ask Claude on your own server: examples for non-developers</a></li><li><a href="claude-code-hooks-block-dangerous-commands.html">Claude Code hooks: block dangerous commands</a></li><li><a href="claude-md-best-practices-imports.html">CLAUDE.md best practices with @imports</a></li></ul></nav>
 <p class="next">A free one-page checklist for the safeguards around any tool you give an agent on a server: <a href="https://deskof0ne.gumroad.com/l/server-checklist">Server security checklist</a>.</p>

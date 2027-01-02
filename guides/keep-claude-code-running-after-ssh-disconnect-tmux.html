@@ -65,6 +65,7 @@ tmux attach -t claude-work     # come back, from any SSH connection</code></pre>
 <li><code>claude --name my-task</code> (short <code>-n</code>) gives a session a display name, so you can find it in the picker later.</li>
 </ul>
 <p>Resuming restores the conversation, not the running state: a build that was in progress or a shell variable you set is gone. Say what was happening and let Claude check the current state of the files.</p>
+<p>The system prompt comes back too. By default Claude Code records it once per conversation and reuses it on resume, even if you pass a different <code>--append-system-prompt</code>. In our test with <code>claude -p</code> and Claude Code 2.1.358, a resumed run still followed the old text; with <code>--system-prompt-snapshot off</code> it followed the new one. Two points we take from <code>claude --help</code> and have not tested: the record is used until the conversation is compacted, and under <code>--bare</code> the default can differ.</p>
 
 <h2>Surviving a reboot</h2>
 <p>tmux itself does not survive a reboot. Two options: use a plugin that saves and restores tmux sessions (tmux-resurrect and tmux-continuum are the common ones), or accept that after a reboot you start a new tmux session and run <code>claude --continue</code> in the project directory. For a server that reboots rarely, the second one is enough and has no extra moving parts.</p>
